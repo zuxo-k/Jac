@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jharkhand Academic Council (JAC) – Official Portal</title>
+  <!-- Bootstrap 5 + Icons + Google Fonts + SweetAlert2 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    * {
+      font-family: 'Roboto', 'Open Sans', sans-serif;
+    }
+    body {
+      background-color: #f4f7fa;
+      margin: 0;
+      padding: 0;
+    }
+    .govt-header {
+      background: linear-gradient(135deg, #003366 0%, #002244 100%);
+      color: white;
+      padding: 1rem 0;
+      border-bottom: 5px solid #ff9933;
+    }
+    .emblem-icon {
+      font-size: 4rem;
+      color: #ffcc00;
+      filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+    }
+    .header-title {
+      font-weight: 700;
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+      line-height: 1.2;
+    }
+    .header-subtitle {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      font-weight: 400;
+    }
+    .info-bar {
+      background-color: #e8f0fe;
+      border-bottom: 1px solid #b0c4de;
+      padding: 0.6rem 1rem;
+      font-size: 0.95rem;
+      color: #003366;
+      font-weight: 500;
+    }
+    .info-bar i {
+      margin-right: 6px;
+      color: #ff9933;
+    }
+    .navbar-custom {
+      background-color: white;
+      box-shadow: 0 4px 8px rgba(0,20,40,0.1);
+      padding: 0;
+    }
+    .nav-link-custom {
+      color: #003366 !important;
+      font-weight: 500;
+      padding: 1rem 1.5rem !important;
+      border-bottom: 3px solid transparent;
+      transition: 0.2s;
+    }
+    .nav-link-custom:hover, .nav-link-custom.active {
+      border-bottom: 3px solid #ff9933;
+      background-color: #f0f7ff;
+    }
+    .marquee-container {
+      background: #fff9e6;
+      border: 1px solid #ffe6b3;
+      padding: 0.5rem;
+      border-radius: 4px;
+      margin: 15px 0;
+      font-weight: 500;
+      color: #a55200;
+    }
+    .marquee-container i {
+      color: #003366;
+    }
+    .section {
+      display: none;
+      animation: fadeEffect 0.4s;
+    }
+    .section.active {
+      display: block;
+    }
+    @keyframes fadeEffect {
+      from { opacity: 0.2; } to { opacity: 1; }
+    }
+    .card-quick {
+      border: none;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 8px 16px rgba(0,40,80,0.1);
+      transition: 0.3s;
+      cursor: pointer;
+      border-left: 5px solid #003366;
+    }
+    .card-quick:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,60,120,0.2);
+      background: #f0f9ff;
+    }
+    .btn-official {
+      background-color: #003366;
+      border: none;
+      color: white;
+      padding: 0.6rem 2rem;
+      font-weight: 500;
+      border-radius: 30px;
+      box-shadow: 0 4px 6px rgba(0,51,102,0.2);
+    }
+    .btn-official:hover {
+      background-color: #002244;
+    }
+    .spinner-sm {
+      width: 1.5rem;
+      height: 1.5rem;
+      border: 0.2em solid currentColor;
+      border-right-color: transparent;
+      vertical-align: middle;
+      margin-left: 10px;
+    }
+    .marksheet-card {
+      background: #fff;
+      border: 2px solid #003366;
+      border-radius: 20px;
+      padding: 1.8rem;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+      margin-top: 25px;
+    }
+    .marksheet-header {
+      border-bottom: 2px dashed #aaa;
+      text-align: center;
+      font-weight: 700;
+      color: #003366;
+    }
+    .subject-table th {
+      background-color: #e1ecf4;
+    }
+    .footer-gov {
+      background: #002244;
+      color: #ddd;
+      padding: 2rem 0 1rem;
+      margin-top: 40px;
+      border-top: 5px solid #ff9933;
+    }
+    .footer-gov a {
+      color: #ffcc99;
+      text-decoration: none;
+    }
+    .footer-gov a:hover {
+      text-decoration: underline;
+    }
+    .district-select, .class-select {
+      border: 2px solid #cfe3ff;
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .table-notices th {
+      background-color: #003366;
+      color: white;
+      font-weight: 500;
+    }
+    .pdf-icon {
+      color: #d32f2f;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    .banner-placeholder {
+      background: linear-gradient(145deg, #ddebf7, #b6d3f0);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      text-align: center;
+      color: #003366;
+      border: 1px solid #7aa5d9;
+    }
+  </style>
+</head>
+<body>
+
+<!-- GOVT HEADER WITH EMBLEM -->
+<div class="govt-header">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-auto">
+        <i class="fas fa-landmark emblem-icon"></i> <!-- emblem placeholder -->
+      </div>
+      <div class="col">
+        <div class="header-title">Jharkhand Academic Council</div>
+        <div class="header-subtitle">Government of Jharkhand</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INFO BAR (Helpline, Email, Live Date) -->
+<div class="info-bar">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center">
+    <div><i class="fas fa-phone-alt"></i> Helpline: 1800-345-6200 (toll free)</div>
+    <div><i class="fas fa-envelope"></i> helpdesk@jac.jharkhand.gov.in</div>
+    <div><i class="fas fa-calendar-alt"></i> <span id="currentDate"></span></div>
+  </div>
+</div>
+
+<!-- NAVIGATION (horizontal) -->
+<div class="navbar-custom">
+  <div class="container">
+    <ul class="nav" id="mainNav">
+      <li class="nav-item"><a class="nav-link nav-link-custom active" data-section="home" href="#">Home</a></li>
+      <li class="nav-item"><a class="nav-link nav-link-custom" data-section="results" href="#">Results</a></li>
+      <li class="nav-item"><a class="nav-link nav-link-custom" data-section="admit" href="#">Admit Card</a></li>
+      <li class="nav-item"><a class="nav-link nav-link-custom" data-section="notices" href="#">Notices</a></li>
+      <li class="nav-item"><a class="nav-link nav-link-custom" data-section="about" href="#">About</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- MAIN CONTAINER -->
+<div class="container mt-3">
+
+  <!-- SCROLLING LATEST UPDATES MARQUEE -->
+  <div class="marquee-container">
+    <i class="fas fa-bullhorn me-2"></i>
+    <marquee behavior="scroll" direction="left" scrollamount="5" onmouseover="this.stop();" onmouseout="this.start();">
+      ⚡ JAC Class X & XII board exams 2025 schedule released | ⚡ Admit card for compartment exams available soon | ⚡ Practical exam date sheet out | ⚡ Results 2024 announced – click 'Results' section
+    </marquee>
+  </div>
+
+  <!-- SECTIONS (hidden/shown by JS) -->
+
+  <!-- HOME SECTION -->
+  <div id="home" class="section active">
+    <div class="row mb-4">
+      <div class="col-12">
+        <div class="banner-placeholder mb-4">
+          <i class="fas fa-image fa-3x mb-3" style="opacity:0.7;"></i>
+          <h4>JAC – शैक्षिक उत्कर्ष की ओर</h4>
+          <p class="mb-0">Official banner: स्कूली शिक्षा का मानक • छात्र हित सर्वोपरि</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-8">
+        <h3 class="text-primary" style="color:#003366 !important;"><i class="fas fa-university me-2"></i>About Jharkhand Academic Council</h3>
+        <p>Established in <strong>2003</strong> under the Jharkhand Act, the Jharkhand Academic Council (JAC) is the premier board of school education in the state. It conducts examinations for classes <strong>VIII, IX, X, XI and XII</strong> and prescribes courses of instruction, textbooks, and academic standards for government and private schools affiliated with the board.</p>
+        <p>JAC is committed to transparent, tamper‑free examinations and timely declaration of results. The council also administers various scholarship examinations and academic development programs. With a network of over 8,000 schools, JAC serves more than 2 million students annually.</p>
+        <p>The council functions under the Department of School Education & Literacy, Government of Jharkhand, and its headquarter is located in Ranchi. JAC constantly strives to modernize processes – digital mark sheets, online verification, and student‑centric portals.</p>
+      </div>
+      <div class="col-md-4">
+        <div class="bg-light p-3 rounded border">
+          <h5><i class="fas fa-bolt text-warning"></i> Important Dates</h5>
+          <ul class="list-unstyled">
+            <li><i class="far fa-calendar-check text-primary me-2"></i> Oct 2025: Summative I</li>
+            <li><i class="far fa-calendar-check text-primary me-2"></i> Feb 2026: Board practicals</li>
+            <li><i class="far fa-calendar-check text-primary me-2"></i> Mar 2026: Theory exams</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK LINK CARDS -->
+    <div class="row mt-5 g-4">
+      <div class="col-md-4">
+        <div class="card card-quick p-3 text-center" onclick="showSection('results')">
+          <i class="fas fa-chart-line fa-3x" style="color:#003366;"></i>
+          <h5 class="mt-2">Results 2025</h5>
+          <p class="small text-secondary">Check class VIII–XII results</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card card-quick p-3 text-center" onclick="showSection('admit')">
+          <i class="fas fa-ticket-alt fa-3x" style="color:#003366;"></i>
+          <h5 class="mt-2">Admit Card</h5>
+          <p class="small text-secondary">Download hall tickets</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card card-quick p-3 text-center" onclick="showSection('notices')">
+          <i class="fas fa-bullhorn fa-3x" style="color:#003366;"></i>
+          <h5 class="mt-2">Notices</h5>
+          <p class="small text-secondary">Latest circulars & updates</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIT CARD SECTION -->
+  <div id="admit" class="section">
+    <div class="card shadow-sm p-4">
+      <h4 class="mb-3" style="color:#003366;"><i class="fas fa-id-card me-2"></i>Download Admit Card (Demo)</h4>
+      <div class="row g-3">
+        <div class="col-md-5">
+          <label class="form-label fw-semibold">Select Class</label>
+          <select id="admitClass" class="form-select">
+            <option>VIII</option><option>IX</option><option>X</option><option>XI</option><option>XII</option>
+          </select>
+        </div>
+        <div class="col-md-5">
+          <label class="form-label fw-semibold">Select District</label>
+          <select id="admitDistrict" class="form-select">
+            <option>Ranchi</option><option>Bokaro</option><option>Dhanbad</option><option>East Singhbhum</option>
+            <option>West Singhbhum</option><option>Saraikela</option><option>Khunti</option><option>Gumla</option>
+            <option>Lohardaga</option><option>Simdega</option><option>Palamu</option><option>Latehar</option>
+            <option>Garhwa</option><option>Hazaribagh</option><option>Ramgarh</option><option>Koderma</option>
+            <option>Chatra</option><option>Giridih</option><option>Deoghar</option><option>Godda</option>
+            <option>Sahibganj</option><option>Pakur</option><option>Dumka</option><option>Jamtara</option>
+          </select>
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+          <button class="btn btn-official w-100" id="searchAdmitBtn"><i class="fas fa-search me-2"></i>Search</button>
+        </div>
+      </div>
+      <div id="admitSpinner" class="text-center mt-3" style="display:none;">
+        <div class="spinner-border text-primary spinner-sm" role="status"></div> <span class="ms-2">verifying records...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS SECTION -->
+  <div id="results" class="section">
+    <div class="card shadow-sm p-4">
+      <h4 class="mb-3" style="color:#003366;"><i class="fas fa-medal me-2"></i>Check Your Result (Demo Simulation)</h4>
+      <div class="row g-3">
+        <div class="col-md-3"><label class="form-label fw-semibold">Roll Code</label><input type="text" id="rollCode" class="form-control" value="12056" placeholder="e.g. 12056"></div>
+        <div class="col-md-3"><label class="form-label fw-semibold">Roll Number</label><input type="text" id="rollNo" class="form-control" value="38472" placeholder="e.g. 38472"></div>
+        <div class="col-md-3"><label class="form-label fw-semibold">Candidate Name</label><input type="text" id="candName" class="form-control" value="Arjun Kumar"></div>
+        <div class="col-md-3"><label class="form-label fw-semibold">Class</label>
+          <select id="resultClass" class="form-select"><option>X</option><option>XII</option><option>IX</option><option>XI</option><option>VIII</option></select>
+        </div>
+        <div class="col-md-3"><label class="form-label fw-semibold">Father's Name</label><input type="text" id="fatherName" class="form-control" value="Ramesh Kumar"></div>
+        <div class="col-md-3"><label class="form-label fw-semibold">Stream</label>
+          <select id="stream" class="form-select"><option>IA</option><option>ISC</option><option>ICOM</option></select>
+        </div>
+        <div class="col-md-12 mt-2">
+          <button class="btn btn-official" id="searchResultBtn"><i class="fas fa-file-alt me-2"></i>Get Marksheet</button>
+        </div>
+      </div>
+      <div id="resultSpinner" class="text-center mt-3" style="display:none;">
+        <div class="spinner-border text-primary spinner-sm" role="status"></div> <span class="ms-2">fetching marksheet ...</span>
+      </div>
+    </div>
+    <!-- Marksheet will be injected here -->
+    <div id="marksheetContainer" class="mt-4"></div>
+  </div>
+
+  <!-- NOTICES SECTION -->
+  <div id="notices" class="section">
+    <div class="card shadow-sm p-3">
+      <h4 class="mb-3" style="color:#003366;"><i class="fas fa-list-alt me-2"></i>Official Notices & Circulars</h4>
+      <table class="table table-bordered table-hover table-notices">
+        <thead><tr><th>Notice Title</th><th>Date</th><th>Download</th></tr></thead>
+        <tbody>
+          <tr><td>JAC Class X compartment exam 2025 schedule</td><td>15 Feb 2025</td><td><i class="fas fa-file-pdf pdf-icon" onclick="demoNotice()"></i></td></tr>
+          <tr><td>Practical examination programme 2025 (Science)</td><td>10 Feb 2025</td><td><i class="fas fa-file-pdf pdf-icon" onclick="demoNotice()"></i></td></tr>
+          <tr><td>Annual report 2024-25 and academic calendar</td><td>28 Jan 2025</td><td><i class="fas fa-file-pdf pdf-icon" onclick="demoNotice()"></i></td></tr>
+          <tr><td>List of affiliated schools (new)</td><td>05 Jan 2025</td><td><i class="fas fa-file-pdf pdf-icon" onclick="demoNotice()"></i></td></tr>
+          <tr><td>Corrigendum: Class XII registration form</td><td>22 Dec 2024</td><td><i class="fas fa-file-pdf pdf-icon" onclick="demoNotice()"></i></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ABOUT SECTION -->
+  <div id="about" class="section">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card p-4 h-100">
+          <h5 style="color:#003366;"><i class="fas fa-eye me-2"></i>Vision</h5>
+          <p>To be a model board of school education that ensures holistic development, equity, and excellence through innovative assessment and inclusive practices.</p>
+          <h5 class="mt-4" style="color:#003366;"><i class="fas fa-bullseye me-2"></i>Mission</h5>
+          <p>Conduct fair and stress‑free examinations, provide modern curricula, and foster academic research to prepare students for global challenges.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card p-4 h-100">
+          <h5 style="color:#003366;"><i class="fas fa-user-tie me-2"></i>Chairman's Message</h5>
+          <p><i class="fas fa-quote-left me-2 text-secondary"></i>JAC is dedicated to transparency and student welfare. We are constantly upgrading our digital infrastructure to serve you better. I wish every student a bright future.</p>
+          <p class="mt-3 fw-bold">— Prof. A.K. Singh, Chairman, JAC</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer-gov">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6">
+        <p><i class="far fa-copyright me-2"></i> 2025 Jharkhand Academic Council. All rights reserved.</p>
+        <p>Designed & maintained by JAC IT Cell, Ranchi</p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <a href="#" class="me-3">Disclaimer</a>
+        <a href="#" class="me-3">Privacy Policy</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- JavaScript (vanilla, all in one) -->
+<script>
+  (function() {
+    // ---------- DATE UPDATE ----------
+    const dateSpan = document.getElementById('currentDate');
+    const today = new Date();
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    dateSpan.textContent = today.toLocaleDateString('en-IN', options);
+
+    // ---------- SECTION SWITCHING (navigation & quick links) ----------
+    const sections = {
+      home: document.getElementById('home'),
+      results: document.getElementById('results'),
+      admit: document.getElementById('admit'),
+      notices: document.getElementById('notices'),
+      about: document.getElementById('about')
+    };
+    const navLinks = document.querySelectorAll('.nav-link-custom');
+
+    function showSection(sectionId) {
+      // hide all sections
+      Object.values(sections).forEach(s => s.classList.remove('active'));
+      if (sections[sectionId]) sections[sectionId].classList.add('active');
+      // update nav active class
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.dataset.section === sectionId) link.classList.add('active');
+      });
+    }
+
+    // attach click to nav
+    navLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        showSection(this.dataset.section);
+      });
+    });
+
+    // expose globally for quick cards onclick
+    window.showSection = showSection;
+
+    // ---------- ADMIT CARD loader + swal ----------
+    const admitBtn = document.getElementById('searchAdmitBtn');
+    const admitSpinner = document.getElementById('admitSpinner');
+    const admitClass = document.getElementById('admitClass');
+
+    admitBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      admitSpinner.style.display = 'block';
+      admitBtn.disabled = true;
+      const selectedClass = admitClass.value;
+      setTimeout(() => {
+        admitSpinner.style.display = 'none';
+        admitBtn.disabled = false;
+        Swal.fire({
+          icon: 'info',
+          title: `JAC Class ${selectedClass} Admit Card`,
+          text: 'Admit card is about to update on the official server. Kindly visit the original JAC portal.',
+          confirmButtonColor: '#003366',
+          background: '#fefefe',
+        });
+      }, 2000);
+    });
+
+    // ---------- RESULT SECTION loader + dummy marksheet ----------
+    const resultBtn = document.getElementById('searchResultBtn');
+    const resultSpinner = document.getElementById('resultSpinner');
+    const marksheetContainer = document.getElementById('marksheetContainer');
+
+    function randomMarks() { return Math.floor(Math.random() * (95 - 60 + 1)) + 60; }
+
+    resultBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      resultSpinner.style.display = 'block';
+      resultBtn.disabled = true;
+      setTimeout(() => {
+        resultSpinner.style.display = 'none';
+        resultBtn.disabled = false;
+
+        // collect form values
+        const rollCode = document.getElementById('rollCode').value || '12056';
+        const rollNo = document.getElementById('rollNo').value || '38472';
+        const name = document.getElementById('candName').value || 'Arjun Kumar';
+        const className = document.getElementById('resultClass').value;
+        const father = document.getElementById('fatherName').value || 'Ramesh Kumar';
+        const stream = document.getElementById('stream').value;
+
+        // subjects based on stream (simple)
+        let subjects = ['English', 'Hindi', 'Mathematics', 'Science', 'Social Science'];
+        if (className === 'XII' || className === 'XI') {
+          if (stream === 'IA') subjects = ['English', 'Hindi', 'History', 'Geography', 'Economics'];
+          else if (stream === 'ISC') subjects = ['English', 'Physics', 'Chemistry', 'Biology', 'Mathematics'];
+          else if (stream === 'ICOM') subjects = ['English', 'Accounts', 'Business Studies', 'Economics', 'Maths'];
+        }
+
+        const marks = subjects.map(s => randomMarks());
+        const total = marks.reduce((a,b) => a + b, 0);
+        const percentage = (total / (subjects.length * 100) * 100).toFixed(2);
+        const resultStatus = 'PASS';
+
+        let subjectsHtml = '';
+        marks.forEach((m, i) => {
+          subjectsHtml += `<tr><td>${subjects[i]}</td><td>100</td><td>${m}</td><td>${m >= 33 ? 'PASS' : 'FAIL'}</td></tr>`;
+        });
+
+        const marksheetHtml = `
+          <div class="marksheet-card">
+            <div class="marksheet-header mb-3">
+              <h3 class="fw-bold">JHARKHAND ACADEMIC COUNCIL, RANCHI</h3>
+              <h5>Statement of Marks (Class ${className})</h5>
+            </div>
+            <div class="row mb-3">
+              <div class="col-sm-6"><strong>Candidate:</strong> ${name}</div>
+              <div class="col-sm-6"><strong>Father's Name:</strong> ${father}</div>
+              <div class="col-sm-6"><strong>Roll Code:</strong> ${rollCode}</div>
+              <div class="col-sm-6"><strong>Roll No:</strong> ${rollNo}</div>
+              <div class="col-sm-6"><strong>Class:</strong> ${className}</div>
+              <div class="col-sm-6"><strong>Stream:</strong> ${stream}</div>
+            </div>
+            <table class="table table-bordered subject-table">
+              <thead><tr><th>Subject</th><th>Max</th><th>Obtained</th><th>Status</th></tr></thead>
+              <tbody>${subjectsHtml}</tbody>
+            </table>
+            <div class="row mt-3">
+              <div class="col-md-4"><strong>Total:</strong> ${total} / ${subjects.length*100}</div>
+              <div class="col-md-4"><strong>Percentage:</strong> ${percentage}%</div>
+              <div class="col-md-4"><strong>Result:</strong> <span class="badge bg-success">${resultStatus}</span></div>
+            </div>
+            <div class="mt-3 text-muted small">This is a digitally generated demo marksheet for preview.</div>
+          </div>
+        `;
+        marksheetContainer.innerHTML = marksheetHtml;
+      }, 2000);
+    });
+
+    // ---------- NOTICES popup ----------
+    window.demoNotice = function() {
+      Swal.fire({
+        icon: 'info',
+        title: 'Demo Notice',
+        text: 'This is a demo notice file. In the real portal, PDF would open.',
+        confirmButtonColor: '#003366',
+      });
+    };
+
+    // ---------- INIT: make sure home is active (in case of reload) ----------
+    showSection('home');
+  })();
+</script>
+
+<!-- Bootstrap JS (for proper toggles etc) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
